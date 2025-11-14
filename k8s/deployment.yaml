@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xyz-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: xyz-demo
+  template:
+    metadata:
+      labels:
+        app: xyz-demo
+    spec:
+      containers:
+      - name: xyz-demo
+        image: godwinobas/xyz-demo:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: PORT
+          value: "3000"
