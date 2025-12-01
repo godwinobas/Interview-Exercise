@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+# Note: .terraform.lock.hcl should be committed (locks provider versions)
+
+# Terraform variables (contains environment-specific values)
+# Uncomment if you want to keep tfvars private
+# *.tfvars
+# *.tfvars.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+
