@@ -4,8 +4,8 @@ variable "region" {
 }
 
 variable "profile" {
-    description = "AWS profile to use for deployment"
-    type      = string
+  description = "AWS profile to use for deployment"
+  type        = string
 }
 
 variable "vpc_id" {

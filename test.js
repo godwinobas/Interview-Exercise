@@ -5,6 +5,7 @@ const axios = require("axios");
 const KUBE_CONTEXT = "eks-admin";
 const APP_LABEL = "xyz-demo";
 
+(async () => {
 try {
   console.log("Checking pods status...");
   const pods = execSync(
@@ -36,25 +37,25 @@ try {
   console.log("Service external URL:", externalHost);
 
   console.log("Testing HTTP endpoint...");
-  axios.get(`http://${externalHost}`)
-    .then((res) => {
-      const data = res.data;
-      if (
-        data.message === "Automate all the things!" &&
-        typeof data.timestamp === "number"
-      ) {
-        console.log("Endpoint returned correct JSON ✅");
-      } else {
-        console.error("Unexpected JSON:", data);
-        process.exit(1);
-      }
-    })
-    .catch((err) => {
-      console.error("Error reaching service:", err.message);
+  try {
+    const res = await axios.get(`http://${externalHost}`);
+    const data = res.data;
+    if (
+      data.message === "Automate all the things!" &&
+      typeof data.timestamp === "number"
+    ) {
+      console.log("Endpoint returned correct JSON ✅");
+    } else {
+      console.error("Unexpected JSON:", data);
       process.exit(1);
-    });
+    }
+  } catch (err) {
+    console.error("Error reaching service:", err.message);
+    process.exit(1);
+  }
 
 } catch (err) {
   console.error("Test failed:", err.message);
   process.exit(1);
 }
+})();

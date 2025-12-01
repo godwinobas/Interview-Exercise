@@ -7,7 +7,7 @@ app.get("/", (req, res) => {
   res.json({
     message: "Automate all the things!",
     timestamp: Math.floor(Date.now() / 1000),
-     datetime: new Date().toISOString()
+    datetime: new Date().toISOString()
   });
 });
 
